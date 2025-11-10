@@ -1,0 +1,7 @@
+{
+  "name": "AdGenius AI Software Bonuses",
+  "description": "An interactive and visually appealing landing page section showcasing the exclusive bonuses included with AdGenius AI Software.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
