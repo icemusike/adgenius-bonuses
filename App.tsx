@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { Bonus } from './types';
 import BonusItem from './components/BonusItem';
 
-const logoUrl = `https://adgeniusai.io/LandingPages/images/adsgenius_logo_light.png`;
+const logoUrl = `https://adgeniusai.io/images/adsgenius_logo_light.png`;
 
 const bonuses: Bonus[] = [
   {
@@ -269,4 +269,52 @@ const bonuses: Bonus[] = [
           },
           {
             title: "Objection: \"I don't have the budget right now.\"",
-            body: "Response: \"That's a fair point, and timing is everything. A lot of my best clients felt the same way before we started. What they found was that the cost of *not* acting and letting competitors attract their ideal customers was far greater. Can we explore
+            body: "Response: \"That's a fair point, and timing is everything. A lot of my best clients felt the same way before we started. What they found was that the cost of *not* acting and letting competitors attract their ideal customers was far greater. Can we explore what a potential return on this investment would look like for your business? Sometimes seeing the numbers makes the budget decision clearer.\""
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const App: React.FC = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const handleToggle = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-900 text-white font-sans">
+       <div 
+        className="absolute top-0 left-0 w-full h-full bg-cover bg-center opacity-10" 
+        style={{backgroundImage: "url('https://www.transparenttextures.com/patterns/cubes.png')"}}
+      ></div>
+      <div className="relative container mx-auto px-4 py-12 sm:py-20">
+        <header className="text-center mb-12">
+           <img src={logoUrl} alt="AdGenius AI Logo" className="w-48 mx-auto mb-4" />
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-100 mb-2 tracking-tight">
+            Claim Your <span className="text-orange-400">Exclusive Bonuses</span>
+          </h1>
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+            These blueprints, tools, and templates are designed to get you from zero to your first paying client in record time.
+          </p>
+        </header>
+
+        <main className="max-w-4xl mx-auto space-y-4">
+          {bonuses.map((bonus, index) => (
+            <BonusItem
+              key={index}
+              bonus={bonus}
+              index={index}
+              isOpen={openIndex === index}
+              onToggle={handleToggle}
+            />
+          ))}
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default App;
